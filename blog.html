@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Mohabbat | Care Journal</title>
+    <meta name="description" content="Discover plant care guides, lighting tips, and expert guides in the Plant Mohabbat Journal.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="page-transition-curtain" id="page-transition-curtain"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">Plant<span>Mohabbat</span></a></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <!-- Theme Toggle -->
+            <button class="nav-icon theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" style="background: none; border: none; padding: 0; display: flex; align-items: center; cursor: pointer;">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <!-- Shopping Cart -->
+            <button class="nav-icon cart-nav-btn" id="cart-nav-btn" aria-label="Open Cart" style="background: none; border: none; padding: 0; display: flex; align-items: center; position: relative; cursor: pointer;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="wishlist-badge" id="cart-count">0</span>
+            </button>
+
+            <a href="collection.html?wishlist=true" class="nav-icon wishlist-nav-link" aria-label="View Saved Plants">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="wishlist-badge" id="wishlist-count">0</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="about.html" class="mobile-link">Our Story</a>
+        <a href="collection.html" class="mobile-link">Collection</a>
+        <a href="gallery.html" class="mobile-link">Gallery</a>
+        <a href="blog.html" class="mobile-link">Blog</a>
+        <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="blog-hero">
+        <div class="reveal">
+            <div class="section-label section-label--light">
+                <span class="label-line"></span>
+                Care Journal
+            </div>
+            <h1 style="font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; margin-bottom: 1rem;">Nurturing Your Sanctuary</h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;">Expert guides, watering rules, and lighting configurations to help your green companions thrive and bring tranquility to your space.</p>
+        </div>
+    </section>
+
+    <!-- ===== BLOG GRID ===== -->
+    <section class="blog-section" style="background: var(--off-white);">
+        <div class="blog-grid">
+            <!-- Article 1 -->
+            <div class="blog-card reveal">
+                <div class="blog-card-image">
+                    <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=600&q=80" alt="Watering indoor plant" loading="lazy">
+                </div>
+                <div class="blog-card-body">
+                    <span class="blog-card-meta">Watering • 5 min read</span>
+                    <h3>Watering 101: The Golden Rule of Plant Care</h3>
+                    <p>Overwatering is the number one killer of houseplants. Learn why the finger-dip test, soil ventilation, and choosing pots with drainage holes make all the difference between a dying and thriving plant.</p>
+                    <a href="collection.html?qv=p1" class="blog-read-btn">
+                        Featured: Money Plant
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Article 2 -->
+            <div class="blog-card reveal" style="transition-delay: 0.1s;">
+                <div class="blog-card-image">
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80" alt="Plants in bright sunlight" loading="lazy">
+                </div>
+                <div class="blog-card-body">
+                    <span class="blog-card-meta">Sunlight • 4 min read</span>
+                    <h3>Lighting Demystified: Bright Indirect vs. Direct Sun</h3>
+                    <p>What does "bright indirect light" actually mean? We break down room orientation (North/South windows), shadowing distances, and how to match your light conditions with snake plants or succulents.</p>
+                    <a href="collection.html?qv=p2" class="blog-read-btn">
+                        Featured: Snake Plant
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Article 3 -->
+            <div class="blog-card reveal" style="transition-delay: 0.2s;">
+                <div class="blog-card-image">
+                    <img src="https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?auto=format&fit=crop&w=600&q=80" alt="Repotting a plant" loading="lazy">
+                </div>
+                <div class="blog-card-body">
+                    <span class="blog-card-meta">Repotting • 6 min read</span>
+                    <h3>Repotting Secrets: Refreshing Soil & Root Care</h3>
+                    <p>If your plant is rootbound, growth stops. Learn when is the right season to repot, how to loosen rootballs without shock, and the ideal proportions for mixing soil, cocopeat, and perlite.</p>
+                    <a href="collection.html?qv=p7" class="blog-read-btn">
+                        Featured: Aloe Vera
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer" style="margin-top: 0;">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">Plant<span>Mohabbat</span></a></div>
+                <p>Cultivating love through nature. We bring the tranquility of the outdoors into your everyday spaces, one plant at a time.</p>
+                <div class="newsletter-container" style="margin-bottom: 1.5rem;">
+                    <h5 style="font-size: 0.85rem; color: var(--accent-yellow); font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">Join the Green Family</h5>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem; max-width: 280px; line-height: 1.5;">Get plant care tips and exclusive updates in your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="you@example.com" required aria-label="Email Address">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                    <div class="newsletter-msg">Thanks for subscribing! 🌱</div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="collection.html">Indoor Plants</a></li>
+                    <li><a href="collection.html">Outdoor Plants</a></li>
+                    <li><a href="collection.html">Succulents</a></li>
+                    <li><a href="collection.html">Herbs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Plant Care Guide</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Plant Mohabbat. All rights reserved. Made with 💚</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
